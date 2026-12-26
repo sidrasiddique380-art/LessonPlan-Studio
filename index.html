@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LessonPlan Studio</title>
+  <link rel="icon" href="/favicon.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <div class="container">
+    <div class="landing-nav">
+      <span class="brand"><span class="brand-mark">📒</span>LessonPlan Studio</span>
+      <div><a class="btn btn-outline-secondary" href="/pages/login.html">Log in</a>
+           <a class="btn btn-accent" href="/pages/signup.html">Create account</a></div>
+    </div>
+
+    <section class="hero">
+      <div>
+        <h1>Plan your lessons in minutes, not evenings.</h1>
+        <p class="lead">Write objectives, activities and assessments in one place. Save plans, find them later, and print them for the classroom.</p>
+        <a class="btn btn-accent btn-lg" href="/pages/signup.html">Start planning</a>
+        <a class="btn btn-lg" href="/pages/login.html">I already have an account</a>
+      </div>
+      <div class="paper hero-card">
+        <h3>Photosynthesis · Class 7</h3>
+        <p><span class="chip">Understand</span> Explain how plants make food</p>
+        <p><span class="chip">Apply</span> Label the parts of a leaf</p>
+        <p class="muted">Intro 5 min · Demo 15 min · Group work 15 min · Quiz 5 min</p>
+        <p><span class="chip chip-ok">Saved</span> <span class="chip chip-grey">Ready to print</span></p>
+      </div>
+    </section>
+
+    <section class="row g-3 pb-5">
+      <div class="col-md-4"><div class="card-box"><h3>🎯 Clear objectives</h3><p class="muted mb-0">Word them with Bloom's Taxonomy verbs.</p></div></div>
+      <div class="col-md-4"><div class="card-box"><h3>⏱ Timed lessons</h3><p class="muted mb-0">Split the period into parts and see the total add up.</p></div></div>
+      <div class="col-md-4"><div class="card-box"><h3>🖨 Print or save</h3><p class="muted mb-0">One click to print or save a plan as PDF.</p></div></div>
+    </section>
+  </div>
+  <script type="module">
+    // Already logged in? Send visitors straight to their dashboard.
+    import { getUser } from "/js/auth.js";
+    import { SITE } from "/js/config.js";
+    if (getUser()) {
+      document.querySelectorAll('a[href="/pages/login.html"]').forEach((a) => a.classList.add("d-none"));
+      document.querySelectorAll('a[href="/pages/signup.html"]').forEach((a) => { a.href = SITE.home; a.textContent = "Open my dashboard"; });
+    }
+  </script>
+</body>
+</html>

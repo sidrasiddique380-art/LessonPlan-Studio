@@ -1,0 +1,58 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;700;800&display=swap");
+
+/* LessonPlan Studio: a desk with a sidebar, serif headings and ruled paper */
+:root {
+  --font-head: "Fraunces", Georgia, serif;
+  --font-body: "Nunito Sans", system-ui, sans-serif;
+  --side-bg: #2a2370;
+  --bg: #f3f2fa;
+  --radius: 14px;
+  --shadow: none;
+}
+body { background: var(--bg); }
+h1 { font-weight: 700; font-size: 2.3rem; letter-spacing: -0.015em; }
+h2, h3 { font-weight: 600; }
+.card-box { box-shadow: none; border-color: #dcd9f0; }
+.card-link:hover { box-shadow: 0 6px 18px rgba(42, 35, 112, 0.12); }
+.btn { border-radius: 10px; }
+.page-head { border-bottom: 2px solid #dcd9f0; padding-bottom: 0.8rem; }
+.stat-icon { border-radius: 12px; }
+/* violet accent and ruled paper for lesson plans */
+:root {
+  --accent: #5b4fe0;
+  --accent-soft: #ecebff;
+  --accent-ink: #3b30b5;
+  --pop: #ffc857;
+}
+.brand-mark { color: #fff; }
+
+/* Ruled paper card used for plan sections and the printed plan */
+.paper {
+  background:
+    linear-gradient(90deg, transparent 46px, #f4b4b8 46px, #f4b4b8 48px, transparent 48px),
+    repeating-linear-gradient(#fff, #fff 31px, #dfe4f6 31px, #dfe4f6 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.5rem 1.4rem 1rem 66px;
+  box-shadow: var(--shadow);
+}
+.paper h3 { margin: 0; line-height: 32px; font-size: 1.1rem; color: var(--accent-ink); }
+.paper p, .paper li { line-height: 32px; margin: 0; }
+.paper ul, .paper ol { margin: 0; padding-left: 1.2rem; }
+.paper-block { padding-top: 0.5rem; }
+
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem; align-items: center; padding: 3rem 0; }
+.hero h1 { font-size: 3rem; line-height: 1.1; }
+.hero p.lead { color: var(--muted); max-width: 460px; }
+.hero-card { transform: rotate(2deg); }
+.landing-nav { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; }
+@media (max-width: 800px) { .hero { grid-template-columns: 1fr; } .hero h1 { font-size: 2.2rem; } .hero-card { transform: none; } }
+
+.bloom-chip { cursor: pointer; }
+.template-card { cursor: pointer; border: 2px solid var(--line); border-radius: var(--radius-sm); padding: 0.8rem 1rem; background: #fff; text-align: left; width: 100%; }
+.template-card:hover, .template-card.picked { border-color: var(--accent); background: var(--accent-soft); }
+.row-line { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; }
+.row-line .form-control, .row-line .form-select { flex: 1; }
+.row-line .small-input { max-width: 110px; flex: none; }
+.plan-card h3 { margin: 0 0 0.2rem; }
+.landing-nav { flex-wrap: wrap; gap: 0.6rem; }
